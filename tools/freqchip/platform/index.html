@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="FreqChip 芯片烧录和 OTA 工具" />
   <meta name="theme-color" content="#1976d2" />
-  <link rel="icon" type="image/svg+xml" href="masked-icon.svg" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <!-- 根相对路径让 Vite 按构建 base 重写：路由拷贝（如 tools/freqchip/ble-ota/）是更深的目录，
+       相对路径在那里会解析到 ble-ota/masked-icon.svg 而 404 -->
+  <link rel="icon" type="image/svg+xml" href="/tools/freqchip/masked-icon.svg" />
+  <link rel="apple-touch-icon" href="/tools/freqchip/apple-touch-icon.png" />
   <title>FreqChip Web Tool</title>
   <script type="module" crossorigin src="/tools/freqchip/assets/index-C41B7ZYD.js"></script>
   <link rel="stylesheet" crossorigin href="/tools/freqchip/assets/index-CyroCpUQ.css">
