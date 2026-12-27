@@ -3,15 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="FreqChip 芯片烧录和 OTA 工具" />
-  <meta name="theme-color" content="#1976d2" />
-  <link rel="icon" type="image/svg+xml" href="masked-icon.svg" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>FreqChip Web Tool</title>
-  <script type="module" crossorigin src="/assets/index-Uq6xFpKZ.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CStTFcOL.css">
-<link rel="manifest" href="/manifest.webmanifest"></head>
+  <meta name="description" content="浏览器里直接用的在线工具集" />
+  <title>在线工具</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header { text-align: center; padding: 48px 24px 24px; }
+    header h1 { font-size: 28px; margin-bottom: 8px; }
+    header .subtitle { color: #888; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 24px;
+      flex: 1;
+      align-content: start;
+    }
+    .card {
+      display: block;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: #333;
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    a.card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+    .card h2 { font-size: 17px; margin-bottom: 8px; color: #1976d2; }
+    .card.placeholder { border-style: dashed; background: transparent; }
+    .card.placeholder h2 { color: #aaa; }
+    .card.placeholder p { color: #bbb; }
+    footer { text-align: center; color: #aaa; font-size: 13px; padding: 24px; }
+  </style>
+</head>
 <body>
-  <div id="app"></div>
+  <header>
+    <h1>在线工具</h1>
+    <p class="subtitle">浏览器里直接用，无需安装</p>
+  </header>
+  <main id="tools" class="grid"></main>
+  <footer>tools.gumpyang.com.cn</footer>
+  <script src="./main.js"></script>
+  <script>
+    // 站点根路径以前是 FreqChip 应用的家，老访客的浏览器里可能还残留作用域为 / 的旧 Service Worker
+    // （它会把所有导航劫持到缓存里的旧应用外壳上，挡住门户和 tools/ 下的兄弟应用）。
+    // 门户用同地址的自毁版 sw.js 顶掉它，这里对已存在的注册主动触发一次更新检查，让替换尽快发生。
+    // 门户自身不注册任何 Service Worker。
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistration('/').then(function (reg) {
+        if (reg) reg.update().catch(function () {})
+      }).catch(function () {})
+    }
+  </script>
 </body>
 </html>
